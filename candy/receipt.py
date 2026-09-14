@@ -11,6 +11,10 @@ STORE_NAME = "Keanu's Candy"
 # is open (issue #5, Part 1). I kept it up here next to STORE_NAME so if the
 # hours ever change, it's a one-line fix instead of digging through the code.
 OPENING_HOURS = "Open daily 10 AM to 6 PM"
+# I added this because the owner also wants to thank the customer (issue #5,
+# Part 2). Same idea as OPENING_HOURS: it sits up here with the other receipt
+# text so it's easy to find and change later.
+THANK_YOU = "Thank you for visiting!"
 WIDTH = 32
 
 
@@ -25,6 +29,9 @@ def build_receipt(lines: List[Tuple[Product, int]]) -> str:
         rows.append(_row(label, format_price(line_total(product, quantity))))
     rows.append("-" * WIDTH)
     rows.append(_row("Total", format_price(order_total(lines))))
+    # I added the thank-you after the Total line because the issue says it
+    # has to be the very last line of the receipt, so nothing comes after it.
+    rows.append(THANK_YOU)
     return "\n".join(rows)
 
 
